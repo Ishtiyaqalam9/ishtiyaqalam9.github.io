@@ -2,20 +2,38 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- mobile navigation ---------- */
   const toggle = document.getElementById("nav-toggle");
   const links = document.getElementById("nav-links");
+  const iconOpen = document.getElementById("nav-icon-open");
+  const iconClose = document.getElementById("nav-icon-close");
+  const setMenu = (open) => {
+    links.classList.toggle("hidden", !open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+  };
   if (toggle && links) {
-    toggle.addEventListener("click", () => {
-      const open = links.classList.toggle("hidden") === false;
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      toggle.innerHTML = `<i class="fa-solid ${open ? "fa-xmark" : "fa-bars"}"></i>`;
-    });
+    toggle.addEventListener("click", () => setMenu(links.classList.contains("hidden")));
     links.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        links.classList.add("hidden");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-      });
+      link.addEventListener("click", () => setMenu(false));
     });
+  }
+
+  /* ---------- highlight current section in the mobile bar ---------- */
+  const mobileLinks = document.querySelectorAll(".mobile-link");
+  const sections = document.querySelectorAll("main section[id]");
+  if ("IntersectionObserver" in window && mobileLinks.length) {
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        mobileLinks.forEach((link) => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href")?.endsWith(`#${entry.target.id}`)
+          );
+        });
+      });
+    }, { rootMargin: "-25% 0px -60% 0px", threshold: 0 });
+    sections.forEach((section) => navObserver.observe(section));
   }
 
   /* ---------- animated hero roles ---------- */

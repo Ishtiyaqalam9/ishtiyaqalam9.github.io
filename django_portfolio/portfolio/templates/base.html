@@ -35,15 +35,16 @@
   </div>
   {% endif %}
 
-  <header class="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-slate-950/70 backdrop-blur-xl">
+  <header class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-slate-950/95 backdrop-blur-xl">
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
       <a href="{% url 'home' %}#top" class="group flex items-center gap-2 text-lg font-extrabold tracking-tight text-white">
         <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-emerald-400 font-mono text-sm text-slate-950 shadow-lg shadow-violet-500/20">IA</span>
-        <span class="hidden sm:inline">Ishtiyaq<span class="text-violet-400">.</span></span>
+        <span>Ishtiyaq<span class="text-violet-400">.</span></span>
       </a>
 
-      <button id="nav-toggle" type="button" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-300 lg:hidden" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
+      <button id="nav-toggle" type="button" class="grid h-11 w-11 place-items-center rounded-xl border border-white/20 bg-white/5 text-white lg:hidden" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+        <svg id="nav-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="nav-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
 
       <div id="nav-links" class="absolute inset-x-4 top-[72px] hidden rounded-2xl border border-white/10 bg-slate-900/95 p-3 shadow-2xl backdrop-blur-xl lg:static lg:block lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
@@ -59,12 +60,24 @@
     </nav>
   </header>
 
-  <main id="top" class="pt-20">
+  <!-- Always-visible mobile navigation bar -->
+  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-slate-950/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden" aria-label="Mobile navigation">
+    <ul class="mx-auto flex max-w-lg items-center justify-between">
+      <li><a href="{% url 'home' %}#top" class="mobile-link active"><span class="mobile-dot">⌂</span><span>Home</span></a></li>
+      <li><a href="{% url 'home' %}#about" class="mobile-link"><span class="mobile-dot">◎</span><span>About</span></a></li>
+      <li><a href="{% url 'home' %}#projects" class="mobile-link"><span class="mobile-dot">▦</span><span>Work</span></a></li>
+      <li><a href="{% url 'home' %}#achievements" class="mobile-link"><span class="mobile-dot">★</span><span>Awards</span></a></li>
+      <li><a href="{% url 'home' %}#feedback" class="mobile-link"><span class="mobile-dot">✎</span><span>Reviews</span></a></li>
+      <li><a href="{% url 'home' %}#contact" class="mobile-link"><span class="mobile-dot">✉</span><span>Contact</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="top" class="pb-20 pt-20 lg:pb-0">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="border-t border-white/5 bg-slate-950/60">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-slate-500 sm:flex-row lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 pb-24 pt-8 text-sm text-slate-500 sm:flex-row lg:px-8 lg:pb-8">
       <p>© {% now "Y" %} Ishtiyaq Alam. Built with Django &amp; Tailwind CSS.</p>
       <div class="flex items-center gap-4">
         <a class="transition hover:text-violet-300" href="https://github.com/Ishtiyaqalam9" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github text-lg"></i></a>
