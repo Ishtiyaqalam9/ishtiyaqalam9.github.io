@@ -93,8 +93,11 @@ ASGI_APPLICATION = "config.asgi.application"
 # Different Vercel Postgres/Neon integrations use different variable names.
 DATABASE_URL = (
     os.environ.get("POSTGRES_URL_NON_POOLING")
+    or os.environ.get("DATABASE_URL_UNPOOLED")
     or os.environ.get("DATABASE_URL")
     or os.environ.get("POSTGRES_URL")
+    or os.environ.get("POSTGRES_PRISMA_URL")
+    or os.environ.get("NEON_DATABASE_URL")
     or ""
 ).strip()
 
