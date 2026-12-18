@@ -77,13 +77,16 @@ class Command(BaseCommand):
             },
             {
                 "title": "Personal Portfolio",
-                "category": "Live Web Project",
+                "category": "Full Stack Web Application",
                 "description": (
-                    "My personal website featuring my background, competitive programming, education, skills, "
-                    "wishlist and contact information."
+                    "A modern, database-backed personal portfolio built with Django and Tailwind CSS. "
+                    "Projects, achievements, certificates, skills, education, roles, and wishlist are all "
+                    "managed from a custom admin panel. Visitors can submit feedback and reviews, which "
+                    "appear publicly only after admin approval. Fully responsive with a dark theme, "
+                    "deployed on Vercel with PostgreSQL."
                 ),
-                "technologies": "HTML, CSS, JavaScript",
-                "live_url": "https://ishtiyaqalam9.github.io",
+                "technologies": "Django, Tailwind CSS, PostgreSQL, Vercel",
+                "live_url": "https://ishtiyaq.vercel.app/",
             },
         ]
         for index, item in enumerate(projects):

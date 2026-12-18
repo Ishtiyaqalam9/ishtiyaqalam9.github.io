@@ -20,10 +20,10 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "Personal Portfolio",
-      category: "Live Web Project",
-      description: "My personal website featuring my background, competitive programming, education, skills, wishlist and contact information.",
-      technologies: ["HTML", "CSS", "JavaScript"],
-      liveUrl: "https://ishtiyaqalam9.github.io",
+      category: "Full Stack Web Application",
+      description: "A modern, database-backed personal portfolio built with Django and Tailwind CSS. Projects, achievements, certificates, skills, education, roles, and wishlist are all managed from a custom admin panel. Visitors can submit feedback and reviews, which appear publicly only after admin approval. Fully responsive with a dark theme, deployed on Vercel with PostgreSQL.",
+      technologies: ["Django", "Tailwind CSS", "PostgreSQL", "Vercel"],
+      liveUrl: "https://ishtiyaq.vercel.app/",
       sourceUrl: ""
     }
   ];
