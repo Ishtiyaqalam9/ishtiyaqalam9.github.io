@@ -124,6 +124,17 @@ code { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, m
 }
 
 .dot { color: var(--accent); }
+.nav-name {
+  margin-left: 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .nav-name { font-size: 0.8rem; margin-left: 0.3rem; }
+}
 
 .nav-links {
   display: flex;
