@@ -76,6 +76,12 @@ npm run build       # or: npm run watch
    | `DJANGO_CSRF_ORIGINS` | `https://your-domain.com` | Comma separated, include `https://` |
    | `DATABASE_URL` | from your Postgres provider | Also accepts `POSTGRES_URL` / `POSTGRES_URL_NON_POOLING`; SQLite is only for local dev |
    | `CLOUDINARY_URL` | from Cloudinary dashboard | Enables uploads |
+   | `DJANGO_ADMIN_USERNAME` | `Ishtiyaq` | Optional: creates admin user during build |
+   | `DJANGO_ADMIN_PASSWORD` | strong password | Optional, required with the username above |
+   | `DJANGO_ADMIN_EMAIL` | you@example.com | Optional |
+
+   `build.py` runs `migrate`, `seed_demo`, and (if the two variables above are set)
+   creates the admin user automatically on every Vercel build.
 
 5. Deploy. Vercel detects Django from `manage.py`, runs `collectstatic`, and serves
    static files from its CDN.
