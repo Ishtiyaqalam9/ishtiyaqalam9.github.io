@@ -24,10 +24,15 @@ def env_flag(name: str, default: bool = False) -> bool:
     }
 
 
-SECRET_KEY = os.environ.get(
-    "DJANGO_SECRET_KEY",
-    "local-development-only-change-this-before-deploying",
-)
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "").strip()
+if ON_VERCEL and len(SECRET_KEY) < 50:
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY must be set to a long random value on Vercel. "
+        "Generate one with: python -c \"import secrets; print(secrets.token_urlsafe(50))\""
+    )
+if not SECRET_KEY:
+    SECRET_KEY = "local-development-only-change-this-before-deploying"
+
 DEBUG = False if ON_VERCEL else env_flag("DJANGO_DEBUG", default=True)
 
 _default_hosts = ["localhost", "127.0.0.1", "[::1]", ".vercel.app"]
