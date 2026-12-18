@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.env.local
+node_modules/
+staticfiles/
+media/*
+!media/.gitkeep
+.vercel
+.DS_Store
