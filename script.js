@@ -89,18 +89,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.getElementById("navLinks");
   const backToTop = document.getElementById("backToTop");
 
-  navToggle?.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("active");
-    navToggle.classList.toggle("active", open);
-    navToggle.setAttribute("aria-expanded", String(open));
-  });
+  const navBackdrop = document.getElementById("navBackdrop");
+
+  const setMenu = (open) => {
+    navLinks?.classList.toggle("active", open);
+    navToggle?.classList.toggle("active", open);
+    navBackdrop?.classList.toggle("active", open);
+    navToggle?.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("nav-open", open);
+  };
+
+  navToggle?.addEventListener("click", () => setMenu(!navLinks?.classList.contains("active")));
+  navBackdrop?.addEventListener("click", () => setMenu(false));
 
   navLinks?.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("active");
-      navToggle?.classList.remove("active");
-      navToggle?.setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", () => setMenu(false));
   });
 
   window.addEventListener("scroll", () => {
