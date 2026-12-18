@@ -11,3 +11,4 @@ media/*
 !media/.gitkeep
 .vercel
 .DS_Store
+.env*
