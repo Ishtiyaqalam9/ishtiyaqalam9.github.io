@@ -8,11 +8,13 @@ from pathlib import Path
 def main():
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
-    # Local convenience: load .env if python-dotenv happens to be installed.
+    # Local convenience: load .env / Vercel's .env.local when available.
     try:
         from dotenv import load_dotenv
 
-        load_dotenv(Path(__file__).resolve().parent / ".env")
+        base = Path(__file__).resolve().parent
+        load_dotenv(base / ".env")
+        load_dotenv(base / ".env.local")
     except ImportError:
         pass
 

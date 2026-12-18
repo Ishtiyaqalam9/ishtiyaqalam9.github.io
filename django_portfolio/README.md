@@ -74,7 +74,7 @@ npm run build       # or: npm run watch
    | `DJANGO_DEBUG` | `0` | Never deploy with debug on |
    | `DJANGO_ALLOWED_HOSTS` | `your-domain.com` | Comma separated; `.vercel.app` is allowed by default |
    | `DJANGO_CSRF_ORIGINS` | `https://your-domain.com` | Comma separated, include `https://` |
-   | `DATABASE_URL` | from your Postgres provider | SQLite is only for local dev |
+   | `DATABASE_URL` | from your Postgres provider | Also accepts `POSTGRES_URL` / `POSTGRES_URL_NON_POOLING`; SQLite is only for local dev |
    | `CLOUDINARY_URL` | from Cloudinary dashboard | Enables uploads |
 
 5. Deploy. Vercel detects Django from `manage.py`, runs `collectstatic`, and serves
@@ -82,13 +82,14 @@ npm run build       # or: npm run watch
 6. Run migrations once against the production database, then create your admin user:
 
    ```bash
-   vercel env pull .env.local       # or copy the values locally
+   vercel env pull .env.local       # manage.py automatically loads this file
    python manage.py migrate
    python manage.py createsuperuser
    python manage.py seed_demo       # optional first-time content
    ```
 
-   Re-run `migrate` locally after pulling Vercel env vars so it targets Postgres.
+   `manage.py` loads both `.env` and `.env.local`, so these commands target the
+   same Postgres database your Vercel deployment uses.
 7. Visit `/admin/`, add your content, and the public page updates immediately.
 
 > Media note: with `CLOUDINARY_URL` set, uploads go to Cloudinary and are served over

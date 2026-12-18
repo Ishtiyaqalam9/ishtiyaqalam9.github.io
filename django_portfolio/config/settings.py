@@ -8,9 +8,14 @@ import os
 from pathlib import Path
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-ON_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+ON_VERCEL = bool(
+    os.environ.get("VERCEL")
+    or os.environ.get("VERCEL_ENV")
+    or os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
+)
 
 
 def env_flag(name: str, default: bool = False) -> bool:
@@ -85,7 +90,21 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
-DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+# Different Vercel Postgres/Neon integrations use different variable names.
+DATABASE_URL = (
+    os.environ.get("POSTGRES_URL_NON_POOLING")
+    or os.environ.get("DATABASE_URL")
+    or os.environ.get("POSTGRES_URL")
+    or ""
+).strip()
+
+if ON_VERCEL and not DATABASE_URL:
+    raise ImproperlyConfigured(
+        "No Postgres database URL found. On Vercel, add a Postgres database "
+        "(Vercel Storage/Neon/Supabase) and set DATABASE_URL (or POSTGRES_URL). "
+        "SQLite cannot be used on Vercel because the filesystem is read-only."
+    )
+
 if DATABASE_URL:
     DATABASES = {
         "default": dj_database_url.parse(
