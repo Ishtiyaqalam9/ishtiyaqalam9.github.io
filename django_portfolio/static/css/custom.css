@@ -1,5 +1,8 @@
 /* Small handwritten layer on top of Tailwind. */
 
+/* Keep the closed slide-in menu from making the page wider than the device. */
+html { overflow-x: hidden; }
+
 .grid-lines {
   background-image:
     linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
