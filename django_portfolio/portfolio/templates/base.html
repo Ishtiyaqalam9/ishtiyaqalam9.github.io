@@ -42,42 +42,53 @@
         <span>Ishtiyaq<span class="text-violet-400">.</span></span>
       </a>
 
-      <button id="nav-toggle" type="button" class="grid h-11 w-11 place-items-center rounded-xl border border-white/20 bg-white/5 text-white lg:hidden" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
-        <svg id="nav-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg id="nav-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-
-      <div id="nav-links" class="absolute inset-x-4 top-[72px] hidden rounded-2xl border border-white/10 bg-slate-900/95 p-3 shadow-2xl backdrop-blur-xl lg:static lg:block lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
-        <ul class="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-6">
+      <div class="hidden items-center gap-7 lg:flex">
+        <ul class="flex items-center gap-6">
           <li><a class="nav-link" href="{% url 'home' %}#about">About</a></li>
           <li><a class="nav-link" href="{% url 'home' %}#projects">Projects</a></li>
           <li><a class="nav-link" href="{% url 'home' %}#achievements">Achievements</a></li>
           <li><a class="nav-link" href="{% url 'home' %}#feedback">Reviews</a></li>
           <li><a class="nav-link" href="{% url 'home' %}#contact">Contact</a></li>
-          <li><a href="/admin/" class="mt-1 block rounded-xl border border-violet-400/30 px-4 py-2 text-center text-xs font-semibold text-violet-200 transition hover:bg-violet-500/15 lg:mt-0">Admin panel <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i></a></li>
         </ul>
+        <a href="/admin/" class="rounded-xl border border-violet-400/30 px-4 py-2 text-xs font-semibold text-violet-200 transition hover:bg-violet-500/15">Admin panel <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i></a>
       </div>
+
+      <button id="nav-toggle" type="button" class="grid h-11 w-11 place-items-center rounded-xl border border-white/20 bg-white/5 text-white lg:hidden" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+        <svg id="nav-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="nav-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </nav>
   </header>
 
-  <!-- Always-visible mobile navigation bar -->
-  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-slate-950/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden" aria-label="Mobile navigation">
-    <ul class="mx-auto flex max-w-lg items-center justify-between">
-      <li><a href="{% url 'home' %}#top" class="mobile-link active"><span class="mobile-dot">⌂</span><span>Home</span></a></li>
-      <li><a href="{% url 'home' %}#about" class="mobile-link"><span class="mobile-dot">◎</span><span>About</span></a></li>
-      <li><a href="{% url 'home' %}#projects" class="mobile-link"><span class="mobile-dot">▦</span><span>Work</span></a></li>
-      <li><a href="{% url 'home' %}#achievements" class="mobile-link"><span class="mobile-dot">★</span><span>Awards</span></a></li>
-      <li><a href="{% url 'home' %}#feedback" class="mobile-link"><span class="mobile-dot">✎</span><span>Reviews</span></a></li>
-      <li><a href="{% url 'home' %}#contact" class="mobile-link"><span class="mobile-dot">✉</span><span>Contact</span></a></li>
-    </ul>
-  </nav>
+  <!-- Dimmed page behind the slide-in menu -->
+  <div id="nav-backdrop" class="pointer-events-none fixed inset-0 z-40 bg-slate-950/75 opacity-0 backdrop-blur-sm transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
 
-  <main id="top" class="pb-20 pt-20 lg:pb-0">
+  <!-- Menu that slides in from the right on phones -->
+  <aside id="nav-links" class="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] translate-x-full flex-col overflow-y-auto border-l border-white/10 bg-slate-900/95 p-5 shadow-2xl backdrop-blur-xl transition-transform duration-300 ease-out lg:hidden" aria-label="Mobile navigation">
+    <div class="flex items-center justify-between">
+      <span class="text-lg font-extrabold text-white">Menu</span>
+      <button id="nav-close" type="button" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-300" aria-label="Close menu">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="mt-8 flex flex-col gap-2">
+      <li><a class="nav-link text-base" href="{% url 'home' %}#top">Home</a></li>
+      <li><a class="nav-link text-base" href="{% url 'home' %}#about">About</a></li>
+      <li><a class="nav-link text-base" href="{% url 'home' %}#projects">Projects</a></li>
+      <li><a class="nav-link text-base" href="{% url 'home' %}#achievements">Achievements</a></li>
+      <li><a class="nav-link text-base" href="{% url 'home' %}#feedback">Reviews</a></li>
+      <li><a class="nav-link text-base" href="{% url 'home' %}#contact">Contact</a></li>
+      <li class="mt-4"><a href="/admin/" class="block rounded-xl border border-violet-400/30 px-4 py-3 text-center text-sm font-semibold text-violet-200 transition hover:bg-violet-500/15">Admin panel <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i></a></li>
+    </ul>
+    <p class="mt-auto pt-10 text-xs text-slate-500">Ishtiyaq Alam · Portfolio</p>
+  </aside>
+
+  <main id="top" class="pt-20">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="border-t border-white/5 bg-slate-950/60">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 pb-24 pt-8 text-sm text-slate-500 sm:flex-row lg:px-8 lg:pb-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-slate-500 sm:flex-row lg:px-8">
       <p>© {% now "Y" %} Ishtiyaq Alam. Built with Django &amp; Tailwind CSS.</p>
       <div class="flex items-center gap-4">
         <a class="transition hover:text-violet-300" href="https://github.com/Ishtiyaqalam9" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github text-lg"></i></a>

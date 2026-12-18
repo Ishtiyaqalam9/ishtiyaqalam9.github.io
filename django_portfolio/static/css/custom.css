@@ -25,32 +25,7 @@
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
-
-/* Bottom navigation bar, always visible on phones */
-.mobile-link {
-  display: flex;
-  min-width: 3.4rem;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15rem;
-  padding: 0.55rem 0.35rem;
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: #94a3b8;
-  transition: color 0.2s ease;
-}
-.mobile-dot {
-  font-size: 1.1rem;
-  line-height: 1;
-  color: #64748b;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-.mobile-link:hover, .mobile-link.active { color: #ddd6fe; }
-.mobile-link:hover .mobile-dot, .mobile-link.active .mobile-dot {
-  color: #a78bfa;
-  transform: translateY(-1px);
-}
+.nav-link.text-base { font-size: 1rem; padding: 0.7rem 0.85rem; }
 
 .chip {
   display: inline-flex;

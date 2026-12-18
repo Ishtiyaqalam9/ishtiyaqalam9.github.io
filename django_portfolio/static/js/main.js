@@ -1,39 +1,35 @@
 document.addEventListener("DOMContentLoaded", () => {
-  /* ---------- mobile navigation ---------- */
+  /* ---------- slide-in mobile menu (opens from the right) ---------- */
   const toggle = document.getElementById("nav-toggle");
-  const links = document.getElementById("nav-links");
+  const drawer = document.getElementById("nav-links");
+  const backdrop = document.getElementById("nav-backdrop");
+  const closeButton = document.getElementById("nav-close");
   const iconOpen = document.getElementById("nav-icon-open");
   const iconClose = document.getElementById("nav-icon-close");
   const setMenu = (open) => {
-    links.classList.toggle("hidden", !open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (!drawer) return;
+    drawer.classList.toggle("translate-x-full", !open);
+    drawer.classList.toggle("translate-x-0", open);
+    backdrop?.classList.toggle("opacity-0", !open);
+    backdrop?.classList.toggle("opacity-100", open);
+    backdrop?.classList.toggle("pointer-events-none", !open);
+    backdrop?.classList.toggle("pointer-events-auto", open);
+    document.body.classList.toggle("overflow-hidden", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     iconOpen?.classList.toggle("hidden", open);
     iconClose?.classList.toggle("hidden", !open);
   };
-  if (toggle && links) {
-    toggle.addEventListener("click", () => setMenu(links.classList.contains("hidden")));
-    links.querySelectorAll("a").forEach((link) => {
+  if (toggle && drawer) {
+    toggle.addEventListener("click", () => setMenu(drawer.classList.contains("translate-x-full")));
+    backdrop?.addEventListener("click", () => setMenu(false));
+    closeButton?.addEventListener("click", () => setMenu(false));
+    drawer.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => setMenu(false));
     });
-  }
-
-  /* ---------- highlight current section in the mobile bar ---------- */
-  const mobileLinks = document.querySelectorAll(".mobile-link");
-  const sections = document.querySelectorAll("main section[id]");
-  if ("IntersectionObserver" in window && mobileLinks.length) {
-    const navObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        mobileLinks.forEach((link) => {
-          link.classList.toggle(
-            "active",
-            link.getAttribute("href")?.endsWith(`#${entry.target.id}`)
-          );
-        });
-      });
-    }, { rootMargin: "-25% 0px -60% 0px", threshold: 0 });
-    sections.forEach((section) => navObserver.observe(section));
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024) setMenu(false);
+    });
   }
 
   /* ---------- animated hero roles ---------- */
