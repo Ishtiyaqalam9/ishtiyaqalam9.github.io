@@ -3,7 +3,23 @@ document.addEventListener("DOMContentLoaded", () => {
   // liveUrl and sourceUrl are optional. Leave sourceUrl empty when unavailable.
   const projects = [
     {
-      title: "Univer",
+      title: "Clinova",
+      category: "Web Application",
+      description: "Clinova is a Django-based Chronic Care Management System designed to digitize patient records, appointments, prescriptions, and healthcare services. It includes Doctor and Receptionist roles, secure patient verification, and AI-powered assistance using Gemini and local Ollama models. Its main goal is to improve chronic patient care through digital health records, privacy-aware AI support, and efficient clinic management.",
+      technologies: ["Django", "Gemini", "Ollama", "AI"],
+      liveUrl: "https://clinova-coral.vercel.app/",
+      sourceUrl: ""
+    },
+    {
+      title: "UniCore",
+      category: "Web Application",
+      description: "UniCore is a Django-based University Management System designed to demonstrate how multiple databases can be integrated into a single web application. It uses MySQL, PostgreSQL, MongoDB, and SQLite to manage different types of data. It also provides role-based portals for students, teachers, and administrators to manage university activities efficiently.",
+      technologies: ["Django", "MySQL", "PostgreSQL", "MongoDB", "SQLite"],
+      liveUrl: "https://youtu.be/HtWH4Gy5gVw?si=rXa_HpNsO68ev8U8",
+      sourceUrl: ""
+    },
+    {
+      title: "Personal Portfolio",
       category: "Live Web Project",
       description: "My personal website featuring my background, competitive programming, education, skills, wishlist and contact information.",
       technologies: ["HTML", "CSS", "JavaScript"],
@@ -11,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sourceUrl: ""
     }
   ];
+
 
   const projectsGrid = document.getElementById("projectsGrid");
   if (projectsGrid) {
